@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Benchmark Digital — BIOALIMENTAR</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="header">
+<div class="header-inner">
+<div class="header-brand">
+<div class="logo">B</div>
+<div>
+<div class="header-title">Benchmark Digital Bioalimentar</div>
+<div class="header-sub">Ecosistema Competitivo — Pecuario &amp; Mascotas — Ecuador, Latam, Global</div>
+</div>
+</div>
+<div class="header-badge">ABRIL 2026 — CONFIDENCIAL</div>
+</div>
+</div>
+<div class="nav">
+<div class="nav-inner">
+<button class="nav-btn active" onclick="showSection('overview')">Dashboard</button>
+<button class="nav-btn" onclick="showSection('matrix')">Matriz Completa</button>
+<button class="nav-btn" onclick="showSection('map')">Mapa del Mercado</button>
+<button class="nav-btn" onclick="showSection('pecuario')">Pecuario B2B</button>
+<button class="nav-btn" onclick="showSection('mascotas')">Mascotas</button>
+<button class="nav-btn" onclick="showSection('transversal')">Comparativo</button>
+<button class="nav-btn" onclick="showSection('bioalimentar')">Bioalimentar</button>
+<button class="nav-btn" onclick="showSection('empresas')">Análisis x Empresa</button>
+<button class="nav-btn" onclick="showSection('comparador')">Comparador</button>
+<button class="nav-btn" onclick="showSection('referentes')">Referentes</button>
+</div>
+</div>
+<div class="section active" id="sec-overview">
+<div class="sec-title">Dashboard Ejecutivo</div>
+<div class="sec-desc">Benchmarking de 46 empresas y marcas en Pecuario (B2B) y Mascotas (B2C) — Ecuador, Latam y referentes globales.</div>
+<div class="kpi-grid">
+<div class="kpi red">
+<div class="kpi-label">Empresas Analizadas</div>
+<div class="kpi-val" id="kTotal">44</div>
+<div class="kpi-sub">Activas en benchmark</div>
+</div>
+<div class="kpi blue">
+<div class="kpi-label">Uso WhatsApp</div>
+<div class="kpi-val" id="kWA">—</div>
+<div class="kpi-sub">Canal conversión</div>
+</div>
+<div class="kpi green">
+<div class="kpi-label">Madurez Promedio</div>
+<div class="kpi-val" id="kAvg">—</div>
+<div class="kpi-sub">Del mercado</div>
+</div>
+<div class="kpi orange">
+<div class="kpi-label">Con E-commerce</div>
+<div class="kpi-val">4</div>
+<div class="kpi-sub">Cani, Potenza, Nutros, Solla</div>
+</div>
+</div>
+<div class="ch-grid">
+<div class="ch-card">
+<div class="ch-title">Madurez Digital por Nivel</div>
+<div class="bar-ch" id="ch1">
+</div>
+</div>
+<div class="ch-card">
+<div class="ch-title">Modelo de Negocio</div>
+<div class="bar-ch" id="ch2">
+</div>
+</div>
+<div class="ch-card">
+<div class="ch-title">Top 10 Pecuario — Madurez</div>
+<div class="bar-ch" id="ch3">
+</div>
+</div>
+<div class="ch-card">
+<div class="ch-title">Top 10 Mascotas — Madurez</div>
+<div class="bar-ch" id="ch4">
+</div>
+</div>
+</div>
+<div class="ac fw">
+<div class="ah">
+<div class="ai red">RE</div>
+<div class="at">Resumen Ejecutivo</div>
+</div>
+<div class="ax">
+<p>Este benchmarking analiza <strong>46 empresas y marcas</strong> en <strong>Pecuario (B2B)</strong> y <strong>Mascotas (B2C)</strong>. El mercado ecuatoriano está en transición digital asimétrica. En pecuario, la digitalización del servicio diferencia líderes de seguidores. En mascotas, centralización y contenido educativo profundo son los diferenciadores.</p>
+<p>Bioalimentar tiene ventaja en producto e I+D, y su nuevo Hub digital en desarrollo cambia la trayectoria — pero la ejecución determinará si sube de MEDIO a ALTO en 6-12 meses.</p>
+<div class="ib">
+<p>
+<strong>Dato clave:</strong> Solo 4 empresas tienen e-commerce activo (Cani.bio, Potenza, Nutros, Solla). Bioalimentar ya tiene uno y su Hub expandirá esta capacidad — ventaja real vs Pronaca y Purina EC.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="sec-matrix">
+<div class="sec-title">Matriz Estratégica Completa</div>
+<div class="sec-desc">44 empresas activas con 15 dimensiones. Filtra por segmento, modelo o madurez.</div>
+<div class="filters">
+<div class="fg">
+<span class="fl">Buscar:</span>
+<input type="text" class="fi" id="tSearch" placeholder="Nombre..." oninput="filterTable()">
+</div>
+<div class="fg">
+<span class="fl">Segmento:</span>
+<select class="fs" id="fSeg" onchange="filterTable()">
+<option value="">Todos</option>
+<option value="Pecuario">Pecuario</option>
+<option value="Mascotas">Mascotas</option>
+<option value="Ambos">Ambos</option>
+</select>
+</div>
+<div class="fg">
+<span class="fl">Madurez:</span>
+<select class="fs" id="fMat" onchange="filterTable()">
+<option value="">Todos</option>
+<option value="ALTO">Alto</option>
+<option value="MEDIO-ALTO">Medio-Alto</option>
+<option value="MEDIO">Medio</option>
+<option value="BAJO">Bajo</option>
+</select>
+</div>
+<div class="fg">
+<span class="fl">Alcance:</span>
+<select class="fs" id="fScope" onchange="filterTable()">
+<option value="">Todos</option>
+<option value="Local">Local (Ecuador)</option>
+<option value="Regional">Regional</option>
+<option value="Global">Global</option>
+</select>
+</div>
+</div>
+<div class="tw">
+<div class="ts">
+<table id="mainTable">
+<thead>
+<tr>
+<th>Empresa</th>
+<th>Tipo</th>
+<th>Alcance</th>
+<th>Modelo</th>
+<th>Estrategia</th>
+<th>Web</th>
+<th>Rol Web</th>
+<th>Redes</th>
+<th>#</th>
+<th>Contenido</th>
+<th>Mejor</th>
+<th>Freq</th>
+<th>Pauta</th>
+<th>CTA</th>
+<th>Madurez</th>
+</tr>
+</thead>
+<tbody id="tableBody">
+</tbody>
+</table>
+</div>
+<div class="tc" id="tableCount">
+</div>
+</div>
+</div>
+<div class="section" id="sec-map">
+<div class="sec-title">Mapa del Mercado Digital</div>
+<div class="sec-desc">Posicionamiento digital competitivo. Más cerca del centro = mayor madurez. Hover para detalles.</div>
+<div class="map-wrap" id="mapWrap">
+<div class="map-filters">
+<button class="map-fbtn active" data-filter="all">Todos</button>
+<button class="map-fbtn" data-filter="pecuario">Pecuario</button>
+<button class="map-fbtn" data-filter="mascotas">Mascotas</button>
+<button class="map-fbtn" data-filter="actualidad">Actualidad</button>
+</div>
+<div class="map-actions">
+<button class="map-action-btn" id="mapFullscreenBtn" type="button">Pantalla completa</button>
+</div>
+<div class="map-center">
+<div class="map-ship" aria-hidden="true"></div>
+<div class="map-ship-label">Mercado Digital</div>
+</div>
+<svg class="map-waves" viewBox="0 0 1440 100" preserveAspectRatio="none">
+<path d="M0,50 C360,80 720,20 1080,50 C1260,65 1380,40 1440,50 L1440,100 L0,100 Z" fill="rgba(255,255,255,.08)"/>
+<path d="M0,60 C300,30 600,80 900,50 C1200,20 1350,70 1440,60 L1440,100 L0,100 Z" fill="rgba(255,255,255,.05)"/>
+</svg>
+<div class="map-legend">
+<div class="map-legend-item">
+<div class="map-legend-dot" style="background:var(--green)">
+</div>Alto</div>
+<div class="map-legend-item">
+<div class="map-legend-dot" style="background:var(--blue)">
+</div>Medio-Alto</div>
+<div class="map-legend-item">
+<div class="map-legend-dot" style="background:var(--orange)">
+</div>Medio</div>
+<div class="map-legend-item">
+<div class="map-legend-dot" style="background:var(--red)">
+</div>Bajo</div>
+<div class="map-legend-item">
+<div class="map-legend-dot" style="background:#fff;box-shadow:0 0 8px rgba(255,255,255,.75)">
+</div>Marcas Bioalimentar</div>
+<div class="map-legend-item map-legend-attention">
+<div class="map-legend-dot" style="background:rgba(255,255,255,.9)">
+</div>Marcas</div>
+<div class="map-legend-item map-legend-attention">
+<div class="map-legend-star">★</div>Creadores de contenido</div>
+</div>
+</div>
+</div>
+<div class="section" id="sec-pecuario">
+<div class="sec-title" style="color:var(--pec)">Análisis Pecuario (B2B)</div>
+<div class="sec-desc">Ecosistema digital B2B: balanceados, salud animal, acuicultura, insumos. 25+ empresas.</div>
+<div class="ag">
+<div class="ac fw">
+<div class="ah">
+<div class="ai pec">PB</div>
+<div class="at">Panorama B2B Pecuario</div>
+</div>
+<div class="ax">
+<p>Digitalización asimétrica: multinacionales (Italcol, Solla, ADM, Cargill, Molinos Champion, Trouw) digitalizan el servicio. Locales medianos (Aliforte, Potenza, Nutros, Balgran) tienen webs sin estrategia de contenido. Pequeños (Nutril, El Troje, Nutriup) presencia mínima.</p>
+<p>Los líderes usan digital para <strong>servir</strong>: Solla e-commerce, Italcol Universidad, Molinos Champion blog técnico, Natural Feed asesoría personalizada.</p>
+<h4>Diferenciadores clave</h4>
+<ul>
+<li>
+<strong>E-commerce B2B:</strong> Potenza y Nutros — oportunidad no capturada por grandes</li>
+<li>
+<strong>Blog técnico:</strong> Molinos Champion, Natural Feed, Solla — thought leadership</li>
+<li>
+<strong>Universidad/Formaciones:</strong> Italcol, Solla, Pronaca — fidelización</li>
+<li>
+<strong>TikTok pecuario:</strong> Natural Feed, Bal. Nutritivos, Nutriup — productores jóvenes</li>
+<li>
+<strong>LinkedIn activo:</strong> Aliforte, Balgran + globales — canal subexplotado</li>
+</ul>
+</div>
+</div>
+<div class="ac">
+<div class="ah">
+<div class="ai pec">OK</div>
+<div class="at">Qué Funciona</div>
+</div>
+<div class="ax">
+<h4>1. Digitalización del servicio</h4>
+<p>Solla, Italcol, Pronaca: relación digitalizada, no solo publicación.</p>
+<h4>2. Formación como fidelización</h4>
+<p>Universidad Italcol. El productor busca conocimiento.</p>
+<h4>3. Blog técnico</h4>
+<p>Molinos Champion, Natural Feed. SEO y autoridad.</p>
+<h4>4. LinkedIn estratégico</h4>
+<p>Canal con mayor potencial B2B. Subexplotado.</p>
+<h4>5. E-commerce pecuario</h4>
+<p>Potenza y Nutros únicos con tienda.</p>
+<h4>6. WhatsApp pedidos</h4>
+<p>Ecuaquímica integra WhatsApp en web.</p>
+</div>
+</div>
+<div class="ac">
+<div class="ah">
+<div class="ai pec">NO</div>
+<div class="at">Qué NO Funciona</div>
+</div>
+<div class="ax">
+<h4>1. Redes como sustituto B2B</h4>
+<p>Productor no compra balanceados por Instagram.</p>
+<h4>2. Web brochure estática</h4>
+<p>Sin fichas, cotizador, funcionalidad.</p>
+<h4>3. Sin contenido técnico</h4>
+<p>Fotos de producto ≠ tecninotas.</p>
+<h4>4. LinkedIn abandonado</h4>
+<p>Perfil estático ≠ canal activo.</p>
+<h4>5. Cero redes (Improsa)</h4>
+<p>Web sólida pero invisible socialmente.</p>
+<h4>6. Sin funnel B2B digital</h4>
+<p>Ninguno local tiene contenido→lead→cotización.</p>
+</div>
+</div>
+<div class="ac fw">
+<div class="ah">
+<div class="ai pec">RP</div>
+<div class="at">Recomendaciones Pecuario</div>
+</div>
+<div class="ax">
+<div class="ib pec-i">
+<p>
+<strong>1.</strong> Portal distribuidores: catálogo técnico, fichas, cotización, historial. Modelo: Solla.</p>
+</div>
+<div class="ib pec-i">
+<p>
+<strong>2.</strong> Universidad Bioalimentar: webinars, tecninotas, certificaciones. Modelo: Italcol.</p>
+</div>
+<div class="ib pec-i">
+<p>
+<strong>3.</strong> LinkedIn 1-2x/sem: datos reales, innovación, Proyecto Asia.</p>
+</div>
+<div class="ib pec-i">
+<p>
+<strong>4.</strong> Hub B2B: catálogo 8 especies, fichas PDF, calculadora. Modelo: Italcol+Molinos Champion.</p>
+</div>
+<div class="ib pec-i">
+<p>
+<strong>5.</strong> TikTok productores jóvenes: granja, tips manejo, detrás escenas planta.</p>
+</div>
+<div class="ib pec-i">
+<p>
+<strong>6.</strong> WhatsApp Business B2B: catálogo, mensajes por especie.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="sec-mascotas">
+<div class="sec-title" style="color:var(--masc)">Análisis Mascotas</div>
+<div class="sec-desc">Pet food: branding, contenido emocional, influencia consumidor, conversión.</div>
+<div class="ag">
+<div class="ac fw">
+<div class="ah">
+<div class="ai masc">PM</div>
+<div class="at">Panorama Mascotas</div>
+</div>
+<div class="ax">
+<p>Dos modelos: <strong>globales adaptados</strong> (Purina, Royal Canin) y <strong>locales construyendo ecosistema</strong> (TQPets, Cani). B2B en operación, B2C en comunicación.</p>
+<h4>Mapa competitivo</h4>
+<ul>
+<li>
+<strong>Purina EC:</strong> Contenido más profundo. Multi-marca. Referente.</li>
+<li>
+<strong>TQPets:</strong> Paraguas 3 marcas. 9.4K IG. Modelo centralizado.</li>
+<li>
+<strong>Cani/Nutritec:</strong> E-commerce (ventaja). Múltiples cuentas baja audiencia.</li>
+<li>
+<strong>Agripac:</strong> 3 marcas fragmentadas. Contra-ejemplo.</li>
+</ul>
+</div>
+</div>
+<div class="ac">
+<div class="ah">
+<div class="ai masc">OK</div>
+<div class="at">Qué Funciona</div>
+</div>
+<div class="ax">
+<h4>1. Paraguas centralizado</h4>
+<p>TQPets 1=9.4K vs Agripac 3=baja.</p>
+<h4>2. Contenido educativo profundo</h4>
+<p>Purina: artículos por raza/edad. SEO.</p>
+<h4>3. Video emocional</h4>
+<p>Mayor engagement consistente.</p>
+<h4>4. E-commerce (Cani.bio)</h4>
+<p>Ventaja única en EC.</p>
+<h4>5. Club/registro</h4>
+<p>Datos + fidelización.</p>
+</div>
+</div>
+<div class="ac">
+<div class="ah">
+<div class="ai masc">NO</div>
+<div class="at">Qué NO Funciona</div>
+</div>
+<div class="ax">
+<h4>1. Fragmentar sin masa</h4>
+<p>6+ cuentas Bio <10K vs 1 TQPets 9.4K.</p>
+<h4>2. Sin funnel</h4>
+<p>Publicar sin CTA = sin datos.</p>
+<h4>3. Confusión premium/estándar</h4>
+<p>Cani/Mambo, Nutritec/Gatuco.</p>
+<h4>4. Mismo contenido multiplataforma</h4>
+<p>TikTok ≠ Instagram ≠ Facebook.</p>
+<h4>5. Ignorar canal vet</h4>
+<p>Solo Royal Canin activa prescriptores.</p>
+</div>
+</div>
+<div class="ac fw">
+<div class="ah">
+<div class="ai masc">RM</div>
+<div class="at">Recomendaciones Mascotas</div>
+</div>
+<div class="ax">
+<div class="ib masc-i">
+<p>
+<strong>1.</strong> Centralizar: marca paraguas 1 cuenta IG/TT. Mantener webs Cani.bio/Nutritec.bio.</p>
+</div>
+<div class="ib masc-i">
+<p>
+<strong>2.</strong> Pauta conversión → Cani.bio. Ventaja que nadie más tiene.</p>
+</div>
+<div class="ib masc-i">
+<p>
+<strong>3.</strong> Programa veterinario: activar 'Educadores'. Modelo Royal Canin B2B2C.</p>
+</div>
+<div class="ib masc-i">
+<p>
+<strong>4.</strong> Hub contenido educativo: por raza/etapa/necesidad. SEO.</p>
+</div>
+<div class="ib masc-i">
+<p>
+<strong>5.</strong> TikTok nativo first mover.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="sec-transversal">
+<div class="sec-title" style="color:var(--blue)">Comparativo Pecuario vs Mascotas</div>
+<div class="sec-desc">Diferencias estratégicas y qué adaptar entre segmentos.</div>
+<div class="ag">
+<div class="ac">
+<div class="ah">
+<div class="ai ins">DC</div>
+<div class="at">Diferencias Clave</div>
+</div>
+<div class="ax">
+<h4>Objetivo</h4>
+<p>
+<strong>Pecuario:</strong> Servicio + credibilidad técnica.</p>
+<p>
+<strong>Mascotas:</strong> Awareness emocional + pull demand.</p>
+<h4>Decisor</h4>
+<p>
+<strong>Pecuario:</strong> Racional (gerente, técnico).</p>
+<p>
+<strong>Mascotas:</strong> Emocional-racional (pet owner).</p>
+<h4>Ciclo</h4>
+<p>
+<strong>Pecuario:</strong> Largo. Digital acompaña.</p>
+<p>
+<strong>Mascotas:</strong> Corto. Digital cierra.</p>
+</div>
+</div>
+<div class="ac">
+<div class="ah">
+<div class="ai ins">NC</div>
+<div class="at">Qué NO Copiar</div>
+</div>
+<div class="ax">
+<ul>
+<li>No tono emocional mascotas→pecuario</li>
+<li>No frecuencia mascotas→pecuario</li>
+<li>No IG como canal principal B2B</li>
+<li>No viralidad en B2B</li>
+<li>No fragmentar mascotas como pecuario</li>
+</ul>
+</div>
+</div>
+<div class="ac fw">
+<div class="ah">
+<div class="ai ins">SA</div>
+<div class="at">Qué SÍ Adaptar</div>
+</div>
+<div class="ax">
+<div class="ib">
+<p>
+<strong>1.</strong> WhatsApp funciona en ambos.</p>
+</div>
+<div class="ib">
+<p>
+<strong>2.</strong> Contenido educativo genera autoridad en ambos.</p>
+</div>
+<div class="ib">
+<p>
+<strong>3.</strong> Transparencia planta/proceso en ambos.</p>
+</div>
+<div class="ib">
+<p>
+<strong>4.</strong> Formación/comunidad en ambos.</p>
+</div>
+<div class="ib">
+<p>
+<strong>5.</strong> Narrativa I+D + origen ecuatoriano en ambos.</p>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top:28px">
+<h2 style="font-size:20px;font-weight:700;color:var(--black);margin-bottom:18px">15 Insights Estratégicos</h2>
+<div id="insBox">
+</div>
+</div>
+</div>
+<div class="section" id="sec-bioalimentar">
+<div class="sec-title">Diagnóstico Bioalimentar</div>
+<div class="sec-desc">Ecosistema digital operativo con funnel B2B activo: blog técnico + WhatsApp bot + CRM Bitrix24 + pauta Meta. Nueva web en diseño.</div>
+<div class="kpi-grid" style="margin-bottom:20px">
+<div class="kpi red">
+<div class="kpi-label">Marcas</div>
+<div class="kpi-val">7+</div>
+<div class="kpi-sub">20+ perfiles</div>
+</div>
+<div class="kpi blue">
+<div class="kpi-label">Funnel B2B</div>
+<div class="kpi-val">Activo</div>
+<div class="kpi-sub">Pauta→WPP→CRM→Venta</div>
+</div>
+<div class="kpi orange">
+<div class="kpi-label">CRM</div>
+<div class="kpi-val">Bitrix</div>
+<div class="kpi-sub">Conectado a WhatsApp bot</div>
+</div>
+<div class="kpi green">
+<div class="kpi-label">Nueva Web</div>
+<div class="kpi-val">Diseño</div>
+<div class="kpi-sub">Catálogo por especie + WPP</div>
+</div>
+</div>
+<div class="ac fw" style="margin-bottom:20px">
+<div class="ah">
+<div class="ai bio">ED</div>
+<div class="at">Ecosistema Digital Operativo</div>
+</div>
+<div class="ax">
+<p>A diferencia de lo que una observación externa podría sugerir, Bioalimentar tiene un <strong>funnel digital B2B operativo</strong> que la mayoría de competidores locales no tiene:</p>
+<p>
+<strong>Blog técnico activo</strong> publicado en bioalimentar.com con contenido por línea de negocio. <strong>Biobalanceados publica con frecuencia consistente</strong> en TikTok e Instagram — contenido técnico y de campo. <strong>CTAs de conversión</strong> "Cotiza con nosotros" en web que llevan directo a <strong>WhatsApp Business con bot automatizado</strong> que deriva al asesor comercial más cercano. <strong>Pauta Meta activa</strong> con objetivo de generación de leads que inician conversación en WhatsApp con el objetivo de convertirlos en puntos de venta. Todo conectado a <strong>CRM Bitrix24</strong> para trazabilidad.</p>
+<p>Esto significa que Bioalimentar tiene hoy algo que Italcol, Molinos Champion, Aliforte y la mayoría del mercado local NO tienen: <strong>un funnel digital completo con atribución desde pauta hasta conversión comercial.</strong> La nueva web en diseño — con catálogo por especie conectado al canal de WhatsApp automatizado y al CRM — elevará este ecosistema a nivel ALTO.</p>
+</div>
+</div>
+<div class="ac fw" style="margin-bottom:20px">
+<div class="ah">
+<div class="ai bio">CV</div>
+<div class="at">Comparación vs Competencia</div>
+</div>
+<div class="ax">
+<table style="width:100%;font-size:11px">
+<thead>
+<tr>
+<th style="width:14%">Dimensión</th>
+<th style="width:28%">Bioalimentar</th>
+<th style="width:28%">Pronaca/TQPets</th>
+<th style="width:28%">Purina EC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="font-weight:600;font-size:10px;color:var(--g600)">Web mascotas</td>
+<td class="td-d">Cani.bio+Nutritec.bio c/e-commerce</td>
+<td class="td-d">TQPets hub unificado</td>
+<td class="td-d">purina.com.ec completa</td>
+</tr>
+<tr>
+<td style="font-weight:600;font-size:10px;color:var(--g600)">Web pecuario</td>
+<td class="td-d">Blog activo en corp + nueva web en diseño con catálogo por especie</td>
+<td class="td-d">Almacenes India hub físico-digital</td>
+<td class="td-d">N/A</td>
+</tr>
+<tr>
+<td style="font-weight:600;font-size:10px;color:var(--g600)">Funnel conversión B2B</td>
+<td class="td-d">
+<strong style="color:var(--green)">Pauta Meta → WPP bot → CRM Bitrix24 → asesor | VENTAJA</strong>
+</td>
+<td class="td-d">Web→distribuidores (sin automatización visible)</td>
+<td class="td-d">N/A pecuario</td>
+</tr>
+<tr>
+<td style="font-weight:600;font-size:10px;color:var(--g600)">Contenido pecuario</td>
+<td class="td-d">Blog técnico + TikTok/IG frecuencia consistente</td>
+<td class="td-d">Contenido institucional + India</td>
+<td class="td-d">N/A</td>
+</tr>
+<tr>
+<td style="font-weight:600;font-size:10px;color:var(--g600)">Automatización</td>
+<td class="td-d">
+<strong style="color:var(--green)">WhatsApp bot + CRM Bitrix24 | ACTIVO</strong>
+</td>
+<td class="td-d">No visible</td>
+<td class="td-d">No visible</td>
+</tr>
+<tr>
+<td style="font-weight:600;font-size:10px;color:var(--g600)">E-commerce mascotas</td>
+<td class="td-d">
+<strong style="color:var(--green)">Cani.bio | ACTIVO</strong>
+</td>
+<td class="td-d">No tiene</td>
+<td class="td-d">No tiene</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="ac fw">
+<div class="ah">
+<div class="ai bio">DK</div>
+<div class="at">Decisiones Clave</div>
+</div>
+<div class="ax">
+<h4>REDES</h4>
+<p>Centralizar mascotas. TQPets modelo. Mantener Cani.bio/Nutritec.bio.</p>
+<h4>WEB</h4>
+<p>Nueva web en diseño: catálogo por especie conectado a WPP automatizado + CRM. Priorizar lanzamiento — es el upgrade que falta para pasar de MEDIO-ALTO a ALTO.</p>
+<h4>CONTENIDO</h4>
+<p>Pecuario: mantener frecuencia TikTok/IG + ampliar blog técnico + activar LinkedIn con contenido propio de Biobalanceados. Mascotas: video emocional + guías por raza + TikTok nativo.</p>
+<h4>CONVERSION</h4>
+<p>Funnel pecuario ya operativo (Pauta→WPP→CRM→asesor). Replicar modelo para mascotas. Activar programa canal veterinario.</p>
+</div>
+</div>
+</div>
+<div class="section" id="sec-empresas">
+<div class="sec-title">Análisis por Empresa</div>
+<div class="sec-desc">Detalle completo. Clic para expandir.</div>
+<div class="tg" id="empTabs">
+<button class="tb active" onclick="filterEmp('all')">Todas</button>
+<button class="tb" onclick="filterEmp('pecuario')">Pecuario</button>
+<button class="tb" onclick="filterEmp('mascotas')">Mascotas</button>
+</div>
+<div id="empBox">
+</div>
+</div>
+<div class="section" id="sec-comparador">
+<div class="sec-title">Comparador</div>
+<div class="sec-desc">Dos empresas lado a lado.</div>
+<div class="cmp-c">
+<div class="cmp-g">
+<label>Empresa A</label>
+<select id="cmpA">
+</select>
+</div>
+<div class="cmp-g">
+<label>Empresa B</label>
+<select id="cmpB">
+</select>
+</div>
+<button class="cmp-btn" onclick="doCompare()">Comparar</button>
+</div>
+<div class="cmp-grid" id="cmpRes">
+</div>
+</div>
+<div class="section" id="sec-referentes">
+<div class="sec-title">Referentes Estratégicos</div>
+<div class="sec-desc">Modelos por categoría.</div>
+<div class="tg">
+<button class="tb active" onclick="showRefTab('ref-pec')">Pecuario</button>
+<button class="tb" onclick="showRefTab('ref-masc')">Mascotas</button>
+</div>
+<div class="tab-c active" id="ref-pec">
+<div id="refPec">
+</div>
+</div>
+<div class="tab-c" id="ref-masc">
+<div id="refMasc">
+</div>
+</div>
+</div>
+<div class="footer">BIOALIMENTAR — Benchmark Digital Estratégico — Abril 2026 — Confidencial</div>
+<script src="app.js?v=20260409-08">
+</script>
+</body>
+</html>
